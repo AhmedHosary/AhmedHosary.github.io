@@ -60,10 +60,10 @@ window.SITE = {
     pSec: { en: 'Threat modeling, hardening, secure C++ and Python, malware analysis.', ar: 'نمذجة التهديدات، والتحصين، وبرمجة آمنة بـ C++ وPython، وتحليل البرمجيات الخبيثة.' },
     venn: { en: ['Cloud', 'AI', 'Security'], ar: ['السحابة', 'الذكاء', 'الأمن'] },
 
-    projH: { en: 'Projects: one AI assistant, secured end to end', ar: 'المشاريع: مساعد ذكي واحد، مؤمَّن بالكامل' },
+    projH: { en: 'Projects: from the boot chain to the AI agent', ar: 'المشاريع: من سلسلة الإقلاع حتى وكيل الذكاء الاصطناعي' },
     projP: {
-      en: 'Every project protects the same fictional product: an internal AI assistant that answers questions from company documents on AWS. All code will be public and runs on a laptop.',
-      ar: 'كل مشروع يحمي نفس المنتج الافتراضي: مساعد ذكي داخلي يجيب عن الأسئلة من مستندات الشركة على AWS. كل الأكواد ستكون متاحة للجميع وتعمل على جهاز شخصي.'
+      en: 'Two flagships show both sides of my work: a hardened automotive Linux image that runs in QEMU, and an internal AI assistant on AWS secured end to end. Every project runs on a laptop.',
+      ar: 'مشروعان رئيسيان يعرضان جانبي عملي: صورة لينكس محصّنة للسيارات تعمل على QEMU، ومساعد ذكي داخلي على AWS مؤمَّن بالكامل. كل مشروع يعمل على جهاز شخصي.'
     },
     more: { en: 'Architecture and details', ar: 'البنية والتفاصيل' },
 
