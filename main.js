@@ -14,7 +14,7 @@ const renderHome = () => {
     <div class="deliver reveal"><h3>${esc(t(d.t))}</h3><p>${esc(t(d.d))}</p></div>`).join('');
 
   $('#stack').innerHTML = '<span class="attack" id="attack"><i></i><em>' + esc(t(S.ui.hardAttack)) + '</em></span>' + S.layers.map((l, i) => `
-    <div class="layer" style="--i:${i}"><div class="lt"><b>${esc(t(l.t))}</b><code>${esc(l.k)}</code></div>
+    <div class="layer" data-l="L${S.layers.length - 1 - i}"><div class="lt"><b>${esc(t(l.t))}</b><code>${esc(l.k)}</code></div>
     <p><span>${esc(t(S.ui.hardStops))}:</span> ${esc(t(l.s))}</p></div>`).join('');
 
   $('#cards').innerHTML = S.projects.map(p => `
@@ -23,6 +23,7 @@ const renderHome = () => {
       <h3>${esc(t(p.title))}</h3>
       <p>${esc(t(p.text))}</p>
       <ul class="tags">${p.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${p.flag ? `<ol class="pipe" aria-label="${esc(t(S.ui.arch))}">${p.flow.map(f => `<li>${esc(f)}</li>`).join('')}</ol>` : ''}
       <a class="more" href="project.html#${esc(p.id)}">${esc(t(S.ui.more))} <span aria-hidden="true">→</span></a>
     </article>`).join('');
 
@@ -31,8 +32,6 @@ const renderHome = () => {
     ${j.oems.length ? `<ul class="chips">${j.oems.map(o => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
     <ul>${t(j.points).map(x => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('');
 
-  const all = S.skills.flatMap(g => g.l);
-  $('#track').innerHTML = [...all, ...all].map(s => `<span>${esc(s)} ·</span>`).join('');
   $('#groups').innerHTML = S.skills.map(g => `
     <div class="group reveal"><h3>${esc(t(g.g))}</h3><ul class="tags">${g.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
@@ -43,8 +42,9 @@ const renderHome = () => {
     ? S.posts.map(p => `<a class="post reveal" href="${esc(p.url)}" target="_blank" rel="noopener"><span>${esc(p.date)}</span><b>${esc(t(p.title))}</b></a>`).join('')
     : S.topics.map(x => `<div class="post reveal"><b>${esc(t(x))}</b></div>`).join('');
 
-  restartSwap();
+  $('#swap').textContent = t(S.ui.swap)[0];
   restartStack();
+  restartPipes();
 };
 APP.renders.unshift(renderHome);
 
@@ -56,24 +56,21 @@ APP.onScroll = () => {
   fill.style.height = Math.max(0, Math.min(r.height - 12, innerHeight * .6 - r.top)) + 'px';
 };
 
-/* ---------- rotating headline words ---------- */
-let swapTimer = 0;
-function restartSwap() {
-  clearTimeout(swapTimer);
-  const words = t(S.ui.swap), el = $('#swap');
-  el.textContent = words[0];
-  if (calm) return;
-  let w = 0, i = words[0].length, del = true;
-  const step = () => {
-    const word = words[w];
-    i += del ? -1 : 1;
-    el.textContent = word.slice(0, i) || '\u200b';
-    let wait = del ? 30 : 65;
-    if (!del && i === word.length) { del = true; wait = 2200; }
-    else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 300; }
-    swapTimer = setTimeout(step, wait);
-  };
-  swapTimer = setTimeout(step, 2600);
+/* ---------- flagship pipelines: one request walks through the controls ---------- */
+let pipeTimers = [];
+function restartPipes() {
+  pipeTimers.forEach(clearTimeout); pipeTimers = [];
+  document.querySelectorAll('.pipe').forEach((pipe, n) => {
+    const rows = [...pipe.children];
+    if (calm) { rows.forEach(r => r.classList.add('done')); return; }
+    let k = 0;
+    const step = () => {
+      rows.forEach((r, j) => { r.classList.toggle('on', j === k); r.classList.toggle('done', j < k); });
+      k = (k + 1) % (rows.length + 3);
+      pipeTimers[n] = setTimeout(step, k === 0 ? 1600 : 650);
+    };
+    pipeTimers[n] = setTimeout(step, 400 + n * 900);
+  });
 }
 
 /* ---------- hardening stack: an attack falls until a layer stops it ---------- */
@@ -91,7 +88,7 @@ function restartStack() {
     const next = () => {
       const l = layers[k];
       dot.classList.add('go');
-      dot.style.top = (l.offsetTop + l.offsetHeight / 2 - 12) + 'px';
+      dot.style.top = (l.offsetTop + l.offsetHeight / 2 - 5) + 'px';
       stackTimer = setTimeout(() => {
         if (k === stopAt) { l.classList.add('hit'); dot.classList.add('boom'); stackTimer = setTimeout(() => { dot.classList.remove('boom'); run(); }, 2600); }
         else { l.classList.add('pass'); k++; next(); }
@@ -118,7 +115,6 @@ const layout = () => {
     dash: [[2, 7], [14, 10], [4, 4], [26, 8, 4, 8], [1, 9], [40, 14]][i],
     w: i === 5 ? 1.2 : 1.6, a: 0, glow: 0
   }));
-  dust = Array.from({ length: Math.round(W * H / 7000) }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .08 + Math.random() * .2, a: Math.random() * 6.28 }));
 };
 
 const spawn = () => {
@@ -135,7 +131,6 @@ const chip = (s, glow) => {
     const o = k * s * .32;
     [[o, -s, o, -s * 1.35], [o, s, o, s * 1.35], [-s, o, -s * 1.35, o], [s, o, s * 1.35, o]].forEach(([a, b, c2, d]) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c2, d); ctx.stroke(); });
   }
-  if (glow) { ctx.shadowColor = `rgba(${C.teal},1)`; ctx.shadowBlur = 30 * glow; }
   ctx.fillStyle = C.deep; ctx.strokeStyle = `rgba(${C.teal},1)`; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.roundRect(-s, -s, s * 2, s * 2, s * .22); ctx.fill(); ctx.stroke();
   ctx.shadowBlur = 0;
@@ -149,22 +144,16 @@ const chip = (s, glow) => {
 const frame = time => {
   const dt = Math.min(50, time - (last || time)); last = time;
   ctx.clearRect(0, 0, W, H);
-  ctx.save(); ctx.translate(mx * 12, my * 10);
+  ctx.save();
 
-  for (const p of dust) {
-    p.a += .002 * dt; p.x += Math.cos(p.a) * p.v; p.y += Math.sin(p.a) * p.v;
-    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0; if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
-    ctx.fillStyle = `rgba(${C.paper},.16)`; ctx.fillRect(p.x, p.y, 1.5, 1.5);
-  }
 
   // rings
   for (const g of rings) {
     g.a += g.spin * dt; g.glow = Math.max(0, g.glow - .02 * dt / 16);
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(g.a);
     ctx.setLineDash(g.dash);
-    ctx.strokeStyle = g.glow ? `rgba(${C.coral},${.25 + .75 * g.glow})` : `rgba(${C.paper},.22)`;
-    ctx.lineWidth = g.w + g.glow * 2;
-    if (g.glow) { ctx.shadowColor = `rgba(${C.coral},1)`; ctx.shadowBlur = 18 * g.glow; }
+    ctx.strokeStyle = g.glow ? `rgba(${C.coral},${.22 + .6 * g.glow})` : `rgba(${C.paper},.2)`;
+    ctx.lineWidth = g.w + g.glow;
     ctx.beginPath(); ctx.arc(0, 0, g.r, 0, 6.283); ctx.stroke();
     ctx.restore();
   }
@@ -181,7 +170,7 @@ const frame = time => {
       else {
         rings[s.stop].glow = 1;
         const x = cx + Math.cos(s.ang) * limit, y = cy + Math.sin(s.ang) * limit;
-        for (let i = 0; i < 14; i++) { const a = s.ang + (Math.random() - .5) * 2.4, v = .6 + Math.random() * 2.2; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1 }); }
+        for (let i = 0; i < 6; i++) { const a = s.ang + (Math.random() - .5) * 2.4, v = .6 + Math.random() * 2.2; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1 }); }
       }
       continue;
     }
@@ -189,9 +178,9 @@ const frame = time => {
     const tx = cx + Math.cos(s.ang) * (s.d + 22), ty = cy + Math.sin(s.ang) * (s.d + 22);
     const grad = ctx.createLinearGradient(tx, ty, x, y);
     grad.addColorStop(0, `rgba(${col},0)`); grad.addColorStop(1, `rgba(${col},.9)`);
-    ctx.strokeStyle = grad; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
-    ctx.fillStyle = `rgba(${col},1)`; ctx.shadowColor = `rgba(${col},1)`; ctx.shadowBlur = 12;
-    ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = grad; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+    ctx.fillStyle = `rgba(${col},1)`;
+    ctx.beginPath(); ctx.arc(x, y, 3, 0, 6.283); ctx.fill();
   }
   shots = shots.filter(s => !s.dead);
   for (const p of sparks) { p.x += p.vx; p.y += p.vy; p.vx *= .95; p.vy *= .95; p.life -= .025 * dt / 16; ctx.fillStyle = `rgba(${C.coral},${Math.max(0, p.life)})`; ctx.fillRect(p.x, p.y, 2.2, 2.2); }
@@ -207,7 +196,6 @@ const frame = time => {
 const ro = new ResizeObserver(layout);
 ro.observe(cv);
 layout();
-if (fine && !calm) cv.closest('.hero').addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
 if (calm) { for (let i = 0; i < 8; i++) spawn(); shots.forEach((s, i) => { s.d = R * (.5 + i * .08); }); }
 
 APP.start();

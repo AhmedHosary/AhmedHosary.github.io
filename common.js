@@ -60,42 +60,18 @@ const seen = new IntersectionObserver(entries => entries.forEach(e => {
   if (el.dataset.p) el.style.setProperty('--p', el.dataset.p + '%');
   seen.unobserve(el);
 }), { threshold: .12 });
-const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; seen.observe(el); });
+const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + 'ms'; seen.observe(el); });
 
-/* nav state + progress */
-const nav = $('#nav'), bar = $('#progress');
+/* nav state */
+const nav = $('#nav');
 const onScroll = () => {
-  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-  nav.classList.toggle('solid', y > 30);
-  bar.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+  nav.classList.toggle('solid', scrollY > 24);
   let cur = '';
   document.querySelectorAll('main section[id]').forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
   document.querySelectorAll('.links a').forEach(a => a.classList.toggle('on', a.getAttribute('href').endsWith('#' + cur)));
   APP.onScroll?.();
 };
 addEventListener('scroll', onScroll, { passive: true });
-
-/* cursor glow + magnetic buttons + card tilt (re-bound after each render) */
-const glow = $('#glow');
-if (fine && !calm) addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive: true });
-APP.bindFx = () => {
-  if (!fine || calm) return;
-  document.querySelectorAll('.magnet:not([data-fx])').forEach(b => {
-    b.dataset.fx = 1;
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-  });
-  document.querySelectorAll('.card:not([data-fx])').forEach(c => {
-    c.dataset.fx = 1;
-    c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-      c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 4}deg) rotateY(${(x - .5) * 5}deg)`;
-    });
-    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-  });
-};
-APP.renders.push(() => APP.bindFx());
 
 APP.start = () => { render(); onScroll(); };
 }
