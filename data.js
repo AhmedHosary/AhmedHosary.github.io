@@ -247,7 +247,9 @@ window.SITE = {
   ],
 
   /* Add a post: { title: {en:'...', ar:'...'}, date: '2027-01-05', url: 'https://www.linkedin.com/posts/...' } — newest first */
-  posts: [],
+  posts: [
+    { title: { en: 'Zero Trust for AI agents in the cloud', ar: 'انعدام الثقة لوكلاء الذكاء الاصطناعي في السحابة' }, date: '2026-12-19', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7540079172170371072/' }
+  ],
   topics: [
     { en: 'Zero Trust for AI agents', ar: 'انعدام الثقة لوكلاء الذكاء الاصطناعي' },
     { en: 'Hardening embedded Linux', ar: 'تحصين لينكس المدمج' },
