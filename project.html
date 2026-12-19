@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project · Ahmed Khaled Abd Elhakim</title>
+<meta name="claude:search" content="Project detail page of a security engineering portfolio: the problem, an animated architecture flow of security controls, what it does, stack, demo and code links, with an Arabic language switch.">
+<meta name="description" content="Ahmed Khaled Abd Elhakim: cybersecurity and embedded Linux engineer. Five years securing telematics units for Mercedes-Benz, Toyota, Volkswagen, Nissan and Renault. Linux hardening, ISO/SAE 21434, Zero Trust and AI security.">
+<meta property="og:title" content="Ahmed Khaled Abd Elhakim · Cybersecurity & Embedded Linux Engineer">
+<meta property="og:description" content="Automotive cybersecurity, Linux hardening, Zero Trust and AI security.">
+<meta property="og:image" content="photo.jpg">
+<link rel="icon" href="photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="Back to top"><span class="mark"><img id="photo" src="photo.jpg" alt="Ahmed Khaled" hidden><i id="initials">AK</i></span><span class="who"><b data-t="name">Ahmed Khaled Abd Elhakim</b><small data-t="role">Cybersecurity &amp; Embedded Linux Engineer</small></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="index.html#automotive" data-t="navAuto">Automotive</a>
+    <a href="index.html#hardening" data-t="navHard">Hardening</a>
+    <a href="index.html#projects" data-t="navProjects">Projects</a>
+    <a href="index.html#experience" data-t="navExp">Experience</a>
+    <a href="index.html#contact" data-t="navContact">Contact</a>
+  </nav>
+  <button class="lang" id="langBtn" type="button" data-t="lang">عربي</button>
+  <a class="btn small" href="cv.pdf" target="_blank" rel="noopener">CV</a>
+</header>
+
+<main id="top" class="pmain">
+<section class="phero">
+  <div class="wrap">
+    <a class="backlink" href="index.html#projects">← <span data-t="back"></span></a>
+    <span class="status" id="pStatus"></span>
+    <h1 id="pTitle"></h1>
+    <p class="lead" id="pText"></p>
+  </div>
+</section>
+<section class="band light">
+  <div class="wrap">
+    <h2 class="reveal" data-t="problem"></h2>
+    <p class="big reveal" id="pProblem"></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2 class="reveal" data-t="arch"></h2>
+    <p class="sub reveal" data-t="archNote"></p>
+    <ol class="flow reveal" id="pFlow"></ol>
+  </div>
+</section>
+<section class="band light">
+  <div class="wrap two">
+    <div>
+      <h2 class="reveal" data-t="does"></h2>
+      <ul class="checks reveal" id="pPoints"></ul>
+    </div>
+    <div>
+      <h2 class="reveal" data-t="stack"></h2>
+      <ul class="tags dark reveal" id="pTags"></ul>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap two">
+    <div class="reveal">
+      <h2 data-t="demo"></h2>
+      <div class="demo"><span class="play" aria-hidden="true"></span><p data-t="demoSoon"></p></div>
+    </div>
+    <div class="reveal">
+      <h2 data-t="code"></h2>
+      <p id="pCode"></p>
+      <a class="btn magnet" id="pNext" href="#"><span data-t="next"></span> →</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 <span data-t="name"></span></span>
+  <span data-t="foot"></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="project.js"></script>
+</body>
+</html>

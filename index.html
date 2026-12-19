@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Khaled Abd Elhakim · Cybersecurity & Embedded Linux Engineer</title>
+<meta name="claude:search" content="Personal portfolio website of a cybersecurity and embedded Linux engineer with automotive, cloud and AI security work. Animated landing page with a live zero trust simulation, a car-maker track record, a layered Linux hardening stack, project pages, timeline, skills and an Arabic language switch. Similar to a developer portfolio or personal resume site.">
+<meta name="description" content="Ahmed Khaled Abd Elhakim: cybersecurity and embedded Linux engineer. Five years securing telematics units for Mercedes-Benz, Toyota, Volkswagen, Nissan and Renault. Linux hardening, ISO/SAE 21434, Zero Trust and AI security.">
+<meta property="og:title" content="Ahmed Khaled Abd Elhakim · Cybersecurity & Embedded Linux Engineer">
+<meta property="og:description" content="Automotive cybersecurity, Linux hardening, Zero Trust and AI security.">
+<meta property="og:image" content="photo.jpg">
+<link rel="icon" href="photo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Back to top"><span class="mark"><img id="photo" src="photo.jpg" alt="Ahmed Khaled" hidden><i id="initials">AK</i></span><span class="who"><b data-t="name">Ahmed Khaled Abd Elhakim</b><small data-t="role">Cybersecurity &amp; Embedded Linux Engineer</small></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#automotive" data-t="navAuto">Automotive</a>
+    <a href="#hardening" data-t="navHard">Hardening</a>
+    <a href="#projects" data-t="navProjects">Projects</a>
+    <a href="#experience" data-t="navExp">Experience</a>
+    <a href="#contact" data-t="navContact">Contact</a>
+  </nav>
+  <button class="lang" id="langBtn" type="button" data-t="lang">عربي</button>
+  <a class="btn small" href="cv.pdf" target="_blank" rel="noopener">CV</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-text">
+    <p class="kicker reveal" data-t="kicker"></p>
+    <h1 class="reveal"><span data-t="h1"></span> <span class="swap" id="swap"></span></h1>
+    <p class="lead reveal" data-t="lead"></p>
+    <div class="cta reveal">
+      <a class="btn magnet" href="#projects" data-t="ctaProjects"></a>
+      <a class="btn ghost magnet" href="cv.pdf" target="_blank" rel="noopener" data-t="ctaCv"></a>
+    </div>
+    <ul class="stats reveal">
+      <li><b data-count="5" data-suffix="+">0</b><span data-t="stYears"></span></li>
+      <li><b data-count="5">0</b><span data-t="stOems"></span></li>
+      <li><b data-count="6">0</b><span data-t="stProjects"></span></li>
+      <li><b>M.Sc.</b><span data-t="stMsc"></span></li>
+    </ul>
+  </div>
+  <div class="hero-art">
+    <p class="art-title" data-h="artTitle"></p>
+    <canvas id="mesh" aria-label="Animated simulation: requests travel to an AI model, a Zero Trust gateway checks each one, trusted ones pass, attacks are stopped" role="img"></canvas>
+    <ol class="feed" id="feed" aria-live="off"></ol>
+  </div>
+</section>
+
+<section class="band light" id="automotive">
+  <div class="wrap">
+    <h2 class="reveal" data-t="autoH"></h2>
+    <p class="reveal" data-t="autoP"></p>
+    <ul class="oems reveal" id="oems"></ul>
+    <h3 class="minor reveal" data-t="autoDid"></h3>
+    <div class="delivers" id="delivers"></div>
+  </div>
+</section>
+
+<section class="band" id="hardening">
+  <div class="wrap two wide">
+    <div>
+      <h2 class="reveal" data-t="hardH"></h2>
+      <p class="reveal" data-t="hardP"></p>
+    </div>
+    <div class="stack reveal" id="stack"></div>
+  </div>
+</section>
+
+<section class="band light" id="focus">
+  <div class="wrap two">
+    <div>
+      <h2 class="reveal" data-t="focusH"></h2>
+      <p class="reveal" data-t="focusP"></p>
+      <ul class="pillars">
+        <li class="reveal"><b class="v0"></b><span data-t="pCloud"></span></li>
+        <li class="reveal"><b class="v1"></b><span data-t="pAi"></span></li>
+        <li class="reveal"><b class="v2"></b><span data-t="pSec"></span></li>
+      </ul>
+    </div>
+    <div class="venn reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 380">
+        <g class="spin">
+          <circle cx="200" cy="140" r="110" class="c1"/>
+          <circle cx="140" cy="240" r="110" class="c2"/>
+          <circle cx="260" cy="240" r="110" class="c3"/>
+        </g>
+        <text x="200" y="88" class="vl v0"></text>
+        <text x="104" y="292" class="vl v1"></text>
+        <text x="296" y="292" class="vl v2"></text>
+        <circle cx="200" cy="205" r="34" class="core"/>
+        <text x="200" y="201" class="vc">Zero Trust</text>
+        <text x="200" y="219" class="vc">AI</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2 class="reveal" data-t="projH"></h2>
+    <p class="sub reveal" data-t="projP"></p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band light" id="experience">
+  <div class="wrap">
+    <h2 class="reveal" data-t="expH"></h2>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2 class="reveal" data-t="toolH"></h2>
+    <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section class="band light" id="roadmap">
+  <div class="wrap">
+    <h2 class="reveal" data-t="certH"></h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="writing">
+  <div class="wrap">
+    <h2 class="reveal" data-t="writeH"></h2>
+    <p class="reveal" data-t="writeP"></p>
+    <div class="posts" id="posts"></div>
+    <a class="btn ghost magnet reveal" data-link="posts" href="#" target="_blank" rel="noopener" data-t="writeAll"></a>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal" data-t="contactH"></h2>
+    <p class="reveal" data-t="contactP"></p>
+    <div class="cta reveal">
+      <a class="btn magnet" data-link="email" href="#"></a>
+      <a class="btn ghost magnet" data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost magnet" data-link="github" href="#" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 <span data-t="name"></span></span>
+  <span data-t="foot"></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
