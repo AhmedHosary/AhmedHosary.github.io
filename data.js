@@ -21,8 +21,8 @@ window.SITE = {
       ar: ['محصّنة من الإقلاع حتى التطبيق', 'آمنة من التصميم', 'جاهزة لمعيار ISO 21434', 'تعمل بمبدأ انعدام الثقة']
     },
     lead: {
-      en: 'Five years at Valeo securing embedded Linux telematics units for Mercedes-Benz, Toyota, Volkswagen, Nissan and Renault. Now bringing the same discipline to cloud and AI: Zero Trust for AI apps, LLM security and machine learning for threat detection.',
-      ar: 'خمس سنوات في Valeo أؤمّن وحدات الاتصالات (Telematics) المبنية على لينكس لسيارات مرسيدس-بنز وتويوتا وفولكس فاجن ونيسان ورينو. واليوم أنقل نفس الانضباط إلى السحابة والذكاء الاصطناعي: انعدام الثقة لتطبيقات الذكاء الاصطناعي، وأمن النماذج اللغوية، والتعلم الآلي لكشف التهديدات.'
+      en: 'Five years at Valeo securing embedded Linux telematics units for Mercedes-Benz, Toyota, Volkswagen, Nissan and Renault, and the same discipline across cloud and AI: Zero Trust for AI apps, LLM security and machine learning for threat detection.',
+      ar: 'خمس سنوات في Valeo أؤمّن وحدات الاتصالات (Telematics) المبنية على لينكس لسيارات مرسيدس-بنز وتويوتا وفولكس فاجن ونيسان ورينو، وبنفس الانضباط في السحابة والذكاء الاصطناعي: انعدام الثقة لتطبيقات الذكاء الاصطناعي، وأمن النماذج اللغوية، والتعلم الآلي لكشف التهديدات.'
     },
     ctaProjects: { en: 'See the projects', ar: 'شاهد المشاريع' },
     ctaCv: { en: 'Download CV', ar: 'تحميل السيرة الذاتية' },
@@ -50,13 +50,13 @@ window.SITE = {
     hardAttack: { en: 'attack', ar: 'هجوم' },
     hardStops: { en: 'Stops', ar: 'يوقف' },
 
-    focusH: { en: 'Next: the same discipline for cloud and AI', ar: 'الخطوة التالية: نفس الانضباط للسحابة والذكاء الاصطناعي' },
+    focusH: { en: 'One discipline across cars, cloud and AI', ar: 'انضباط واحد عبر السيارات والسحابة والذكاء الاصطناعي' },
     focusP: {
-      en: 'Threat modeling, least privilege and evidence for every claim work the same way in a car, a cloud account or an AI agent. My M.Sc. in Artificial Intelligence at Nile University and the projects below are how I am extending that work.',
-      ar: 'نمذجة التهديدات وأقل صلاحية ممكنة والدليل على كل ادعاء تعمل بنفس الطريقة في السيارة أو الحساب السحابي أو وكيل الذكاء الاصطناعي. ماجستير الذكاء الاصطناعي في جامعة النيل والمشاريع التالية هي طريقي لتوسيع هذا العمل.'
+      en: 'Threat modeling, least privilege and evidence for every claim work the same way in a car, a cloud account or an AI agent. I work hands-on with AWS and Azure, Docker and Kubernetes, and machine learning, deep learning and NLP through my M.Sc. in Artificial Intelligence at Nile University.',
+      ar: 'نمذجة التهديدات وأقل صلاحية ممكنة والدليل على كل ادعاء تعمل بنفس الطريقة في السيارة أو الحساب السحابي أو وكيل الذكاء الاصطناعي. أعمل عمليًا على AWS وAzure وDocker وKubernetes، وعلى التعلم الآلي والتعلم العميق ومعالجة اللغات الطبيعية من خلال ماجستير الذكاء الاصطناعي في جامعة النيل.'
     },
-    pCloud: { en: 'AWS, Terraform, containers, identity and logging done right from day one.', ar: 'AWS وTerraform والحاويات والهوية والسجلات، بشكل صحيح من اليوم الأول.' },
-    pAi: { en: 'RAG apps and agents, LLM guardrails, ML models for detection.', ar: 'تطبيقات RAG والوكلاء، وحواجز حماية النماذج اللغوية، ونماذج تعلم آلي للكشف.' },
+    pCloud: { en: 'AWS, Azure, Terraform, Docker and Kubernetes, with identity and logging done right from day one.', ar: 'AWS وAzure وTerraform وDocker وKubernetes، مع الهوية والسجلات بشكل صحيح من اليوم الأول.' },
+    pAi: { en: 'Machine learning, deep learning and NLP; RAG apps and agents; LLM guardrails and ML for threat detection.', ar: 'التعلم الآلي والتعلم العميق ومعالجة اللغات؛ تطبيقات RAG والوكلاء؛ حواجز حماية النماذج اللغوية والتعلم الآلي لكشف التهديدات.' },
     pSec: { en: 'Threat modeling, hardening, secure C++ and Python, malware analysis.', ar: 'نمذجة التهديدات، والتحصين، وبرمجة آمنة بـ C++ وPython، وتحليل البرمجيات الخبيثة.' },
     venn: { en: ['Cloud', 'AI', 'Security'], ar: ['السحابة', 'الذكاء', 'الأمن'] },
 
@@ -126,22 +126,8 @@ window.SITE = {
 
   projects: [
     {
-      id: 'hardened-automotive-linux', flag: true, live: true,
-      status: { en: 'Flagship · automotive', ar: 'المشروع الرئيسي · السيارات' },
-      title: { en: 'Hardened Linux image for a telematics unit', ar: 'صورة لينكس محصّنة لوحدة اتصالات سيارة' },
-      text: { en: 'A Yocto image built from source that boots in QEMU and runs a C++ telematics app locked down by every layer I use in production: a verified boot chain, a non-root user, ACLs, a seccomp allowlist, cgroups limits and its own SELinux policy.', ar: 'صورة Yocto مبنية من المصدر، تُقلع على QEMU وتشغّل تطبيق اتصالات بلغة C++ محصّنًا بكل الطبقات التي أستخدمها في الإنتاج: سلسلة إقلاع موثّقة، ومستخدم بدون صلاحيات الجذر، وقوائم ACL، وقائمة seccomp مسموحة، وحدود cgroups، وسياسة SELinux خاصة به.' },
-      problem: { en: 'The telematics unit is the car\'s always-online computer. A single bug in a single app must not turn into control of the whole unit. The answer is defense in depth: every layer assumes the one before it has already been broken.', ar: 'وحدة الاتصالات هي حاسوب السيارة المتصل دائمًا. ثغرة واحدة في تطبيق واحد يجب ألا تتحول إلى سيطرة على الوحدة بالكامل. والحل هو الدفاع المتعدد: كل طبقة تفترض أن ما قبلها قد اختُرق بالفعل.' },
-      flow: ['Signed bootloader', 'Verified kernel', 'Kernel hardening', 'Non-root user (DAC)', 'ACLs', 'seccomp allowlist', 'cgroups CPU + memory', 'SELinux domain', 'C++ telematics app'],
-      tags: ['Yocto', 'BitBake', 'QEMU', 'Secure Boot', 'SELinux', 'seccomp', 'cgroups', 'ACLs', 'C++', 'ISO/SAE 21434'],
-      points: {
-        en: ['Built from source with a custom Yocto layer; runs in QEMU, no hardware needed', 'Verified boot in QEMU with a signed bootloader and kernel, mirroring the production chain from the Qualcomm PBL to the kernel', 'An attack demo exploits the app and shows each layer stopping the next step', 'CI builds the image, runs the security checks and fails on any regression'],
-        ar: ['مبنية من المصدر بطبقة Yocto مخصصة، وتعمل على QEMU بدون أي عتاد', 'إقلاع موثّق على QEMU بمحمّل إقلاع ونواة موقّعين، يحاكي سلسلة الإنتاج من PBL كوالكوم حتى النواة', 'عرض لهجوم يستغل التطبيق ويوضح كيف توقف كل طبقة الخطوة التالية', 'خط CI يبني الصورة ويشغّل الفحوصات الأمنية ويتوقف عند أي تراجع']
-      },
-      repo: ''
-    },
-    {
-      id: 'zero-trust-gateway', live: true,
-      status: { en: 'In build', ar: 'قيد البناء' },
+      id: 'zero-trust-gateway', flag: true, live: true,
+      status: { en: 'Flagship · cloud and AI', ar: 'مشروع رئيسي · السحابة والذكاء الاصطناعي' },
       title: { en: 'Zero Trust gateway for AI apps', ar: 'بوابة انعدام الثقة لتطبيقات الذكاء الاصطناعي' },
       text: { en: 'An identity-aware gateway in front of an AI assistant. Every request is authenticated, checked against policy, screened for prompt injection and personal data, and logged. Users only get answers from documents they are allowed to see.', ar: 'بوابة تعتمد على الهوية أمام مساعد ذكي. كل طلب يتم التحقق من هويته، وفحصه مقابل السياسات، وتنقيته من حقن الأوامر والبيانات الشخصية، وتسجيله. ولا يحصل المستخدم إلا على إجابات من المستندات المسموح له بها.' } ,
       problem: { en: 'Company AI assistants are usually one shared API key in front of every document. Anyone who can type can try to make the model leak HR files, ignore its rules, or call tools it should not. Network perimeters do not help: the attack is the text itself.', ar: 'غالبًا ما تعمل المساعدات الذكية في الشركات بمفتاح API واحد مشترك أمام كل المستندات. أي شخص يستطيع الكتابة يمكنه محاولة دفع النموذج لتسريب ملفات الموارد البشرية أو تجاهل قواعده أو استدعاء أدوات لا يجب استدعاؤها. وحماية الشبكة لا تفيد هنا: الهجوم هو النص نفسه.' },
@@ -150,6 +136,20 @@ window.SITE = {
       points: {
         en: ['Six checks on every request: identity, policy, input screening, permission-aware retrieval, output screening, audit log', 'Runs locally with Docker Compose and a small open model, deploys to AWS with Terraform', 'Each control mapped to NIST SP 800-207 and the OWASP Top 10 for LLM apps'],
         ar: ['ستة فحوصات على كل طلب: الهوية، والسياسة، وتنقية المدخلات، والبحث حسب الصلاحيات، وتنقية المخرجات، وسجل التدقيق', 'يعمل محليًا عبر Docker Compose ونموذج مفتوح صغير، ويُنشر على AWS باستخدام Terraform', 'كل ضابط أمني مربوط بمعيار NIST SP 800-207 وقائمة OWASP لأخطر 10 مخاطر للنماذج اللغوية']
+      },
+      repo: ''
+    },
+    {
+      id: 'hardened-automotive-linux', flag: true, live: true,
+      status: { en: 'Flagship · automotive', ar: 'مشروع رئيسي · السيارات' },
+      title: { en: 'Hardened Linux image for a telematics unit', ar: 'صورة لينكس محصّنة لوحدة اتصالات سيارة' },
+      text: { en: 'A Yocto image built from source that boots in QEMU and runs a C++ telematics app locked down by every layer I use in production: a verified boot chain, a non-root user, ACLs, a seccomp allowlist, cgroups limits and its own SELinux policy.', ar: 'صورة Yocto مبنية من المصدر، تُقلع على QEMU وتشغّل تطبيق اتصالات بلغة C++ محصّنًا بكل الطبقات التي أستخدمها في الإنتاج: سلسلة إقلاع موثّقة، ومستخدم بدون صلاحيات الجذر، وقوائم ACL، وقائمة seccomp مسموحة، وحدود cgroups، وسياسة SELinux خاصة به.' },
+      problem: { en: 'The telematics unit is the car\'s always-online computer. A single bug in a single app must not turn into control of the whole unit. The answer is defense in depth: every layer assumes the one before it has already been broken.', ar: 'وحدة الاتصالات هي حاسوب السيارة المتصل دائمًا. ثغرة واحدة في تطبيق واحد يجب ألا تتحول إلى سيطرة على الوحدة بالكامل. والحل هو الدفاع المتعدد: كل طبقة تفترض أن ما قبلها قد اختُرق بالفعل.' },
+      flow: ['Signed bootloader', 'Verified kernel', 'Kernel hardening', 'Non-root user (DAC)', 'ACLs', 'seccomp allowlist', 'cgroups CPU + memory', 'SELinux domain', 'C++ telematics app'],
+      tags: ['Yocto', 'BitBake', 'QEMU', 'Secure Boot', 'SELinux', 'seccomp', 'cgroups', 'ACLs', 'C++', 'ISO/SAE 21434'],
+      points: {
+        en: ['Built from source with a custom Yocto layer; runs in QEMU, no hardware needed', 'Verified boot in QEMU with a signed bootloader and kernel, mirroring the production chain from the Qualcomm PBL to the kernel', 'An attack demo exploits the app and shows each layer stopping the next step', 'CI builds the image, runs the security checks and fails on any regression'],
+        ar: ['مبنية من المصدر بطبقة Yocto مخصصة، وتعمل على QEMU بدون أي عتاد', 'إقلاع موثّق على QEMU بمحمّل إقلاع ونواة موقّعين، يحاكي سلسلة الإنتاج من PBL كوالكوم حتى النواة', 'عرض لهجوم يستغل التطبيق ويوضح كيف توقف كل طبقة الخطوة التالية', 'خط CI يبني الصورة ويشغّل الفحوصات الأمنية ويتوقف عند أي تراجع']
       },
       repo: ''
     },
