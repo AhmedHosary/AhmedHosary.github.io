@@ -105,8 +105,8 @@ window.SITE = {
   delivers: [
     { t: { en: 'ISO/SAE 21434 engineering', ar: 'هندسة وفق ISO/SAE 21434' }, d: { en: 'End-to-end cybersecurity activities across the product lifecycle, with ASPICE Level 2 traceability.', ar: 'أنشطة الأمن السيبراني من البداية للنهاية عبر دورة حياة المنتج، مع تتبع وفق ASPICE المستوى 2.' } },
     { t: { en: 'TARA and Cybersecurity Case', ar: 'تحليل التهديدات وملف الأمن السيبراني' }, d: { en: 'Threat analysis and risk assessment, security goals, and the evidence that proves each goal is met.', ar: 'تحليل التهديدات وتقييم المخاطر، وأهداف الأمن، والأدلة التي تثبت تحقيق كل هدف.' } },
-    { t: { en: 'Linux and kernel hardening', ar: 'تحصين لينكس والنواة' }, d: { en: 'Secure Boot, kernel hardening and locked-down system services on production telematics units.', ar: 'الإقلاع الآمن وتحصين النواة وتقييد خدمات النظام على وحدات اتصالات في الإنتاج.' } },
-    { t: { en: 'Application sandboxing', ar: 'عزل التطبيقات' }, d: { en: 'DAC, MAC with SELinux, and seccomp filters so a compromised app cannot reach the rest of the system.', ar: 'التحكم التقديري DAC، والتحكم الإلزامي MAC عبر SELinux، ومرشحات seccomp حتى لا يصل تطبيق مخترق إلى باقي النظام.' } },
+    { t: { en: 'Linux and kernel hardening', ar: 'تحصين لينكس والنواة' }, d: { en: 'Secure Boot for the whole Yocto image, from the Qualcomm primary bootloader to the kernel, plus kernel hardening.', ar: 'إقلاع آمن لصورة Yocto كاملة، من محمّل الإقلاع الأساسي لكوالكوم حتى النواة، مع تحصين النواة.' } },
+    { t: { en: 'Application sandboxing', ar: 'عزل التطبيقات' }, d: { en: 'Every C++ app runs as a non-root user with ACLs, a seccomp allowlist, cgroups CPU and memory limits, and its own SELinux policy.', ar: 'كل تطبيق C++ يعمل بمستخدم بدون صلاحيات الجذر، مع قوائم ACL، وقائمة seccomp مسموحة، وحدود cgroups للمعالج والذاكرة، وسياسة SELinux خاصة به.' } },
     { t: { en: 'Secure C++ modules', ar: 'وحدات C++ آمنة' }, d: { en: 'Security software designed from the threat model and the ECU architecture.', ar: 'برمجيات أمنية مصممة انطلاقًا من نموذج التهديدات وبنية وحدة التحكم.' } },
     { t: { en: 'Linux malware reverse engineering', ar: 'الهندسة العكسية للبرمجيات الخبيثة' }, d: { en: 'Ghidra analysis of malware targeting Linux, turned into concrete countermeasures.', ar: 'تحليل برمجيات خبيثة تستهدف لينكس باستخدام Ghidra وتحويله إلى إجراءات دفاعية.' } },
     { t: { en: 'CI security gates', ar: 'بوابات أمن في CI' }, d: { en: 'Automated security checks in Yocto and GitLab CI that stop risky builds before release.', ar: 'فحوصات أمنية آلية في Yocto وGitLab CI توقف الإصدارات الخطرة قبل نشرها.' } },
@@ -115,18 +115,33 @@ window.SITE = {
 
   layers: [
     { t: { en: 'CI security gates', ar: 'بوابات أمن CI' }, k: 'Yocto · GitLab CI · Trivy · Snyk', s: { en: 'vulnerable code and leaked secrets before they ship', ar: 'الكود المعرض للثغرات والأسرار المسربة قبل الإصدار' } },
-    { t: { en: 'Service sandboxing', ar: 'عزل الخدمات' }, k: 'systemd hardening', s: { en: 'a compromised service reaching other services', ar: 'وصول خدمة مخترقة إلى الخدمات الأخرى' } },
-    { t: { en: 'System call filtering', ar: 'ترشيح استدعاءات النظام' }, k: 'seccomp', s: { en: 'exploits that need unexpected kernel calls', ar: 'الثغرات التي تحتاج استدعاءات نواة غير متوقعة' } },
-    { t: { en: 'Mandatory access control', ar: 'التحكم الإلزامي في الوصول' }, k: 'MAC · SELinux', s: { en: 'even root from touching what policy forbids', ar: 'حتى المستخدم الجذر من الوصول لما تمنعه السياسة' } },
-    { t: { en: 'Discretionary access control', ar: 'التحكم التقديري في الوصول' }, k: 'DAC · users · groups · permissions', s: { en: 'apps reading or changing files they do not own', ar: 'قراءة أو تعديل التطبيقات لملفات لا تملكها' } },
+    { t: { en: 'Mandatory access control', ar: 'التحكم الإلزامي في الوصول' }, k: 'MAC · SELinux', s: { en: 'anything outside the rules written for this one app, even as root', ar: 'أي شيء خارج القواعد المكتوبة لهذا التطبيق تحديدًا، حتى بصلاحية الجذر' } },
+    { t: { en: 'Resource limits', ar: 'حدود الموارد' }, k: 'cgroups · CPU · memory', s: { en: 'a hijacked app starving the rest of the system', ar: 'تطبيق مخترق يستهلك موارد باقي النظام' } },
+    { t: { en: 'System call allowlist', ar: 'قائمة استدعاءات النظام المسموحة' }, k: 'seccomp', s: { en: 'exploits that need any system call the app does not use', ar: 'الثغرات التي تحتاج أي استدعاء نظام لا يستخدمه التطبيق' } },
+    { t: { en: 'Access control lists', ar: 'قوائم التحكم في الوصول' }, k: 'ACLs', s: { en: 'access to any file or device outside the app\'s list', ar: 'الوصول لأي ملف أو جهاز خارج قائمة التطبيق' } },
+    { t: { en: 'Non-root user', ar: 'مستخدم بدون صلاحيات الجذر' }, k: 'DAC · UID ≠ 0', s: { en: 'an exploit inheriting root', ar: 'ثغرة ترث صلاحيات الجذر' } },
     { t: { en: 'Kernel hardening', ar: 'تحصين النواة' }, k: 'kernel config · sysctl', s: { en: 'whole classes of memory and privilege attacks', ar: 'فئات كاملة من هجمات الذاكرة والصلاحيات' } },
-    { t: { en: 'Secure Boot', ar: 'الإقلاع الآمن' }, k: 'chain of trust', s: { en: 'tampered firmware from ever starting', ar: 'تشغيل أي برنامج ثابت تم التلاعب به' } }
+    { t: { en: 'Secure Boot chain', ar: 'سلسلة الإقلاع الآمن' }, k: 'Qualcomm PBL → SBL → bootloader → kernel', s: { en: 'tampered firmware from ever starting', ar: 'تشغيل أي برنامج ثابت تم التلاعب به' } }
   ],
 
   projects: [
     {
-      id: 'zero-trust-gateway', flag: true, live: true,
-      status: { en: 'Flagship · in build', ar: 'المشروع الرئيسي · قيد البناء' },
+      id: 'hardened-automotive-linux', flag: true, live: true,
+      status: { en: 'Flagship · automotive', ar: 'المشروع الرئيسي · السيارات' },
+      title: { en: 'Hardened Linux image for a telematics unit', ar: 'صورة لينكس محصّنة لوحدة اتصالات سيارة' },
+      text: { en: 'A Yocto image built from source that boots in QEMU and runs a C++ telematics app locked down by every layer I use in production: a verified boot chain, a non-root user, ACLs, a seccomp allowlist, cgroups limits and its own SELinux policy.', ar: 'صورة Yocto مبنية من المصدر، تُقلع على QEMU وتشغّل تطبيق اتصالات بلغة C++ محصّنًا بكل الطبقات التي أستخدمها في الإنتاج: سلسلة إقلاع موثّقة، ومستخدم بدون صلاحيات الجذر، وقوائم ACL، وقائمة seccomp مسموحة، وحدود cgroups، وسياسة SELinux خاصة به.' },
+      problem: { en: 'The telematics unit is the car\'s always-online computer. A single bug in a single app must not turn into control of the whole unit. The answer is defense in depth: every layer assumes the one before it has already been broken.', ar: 'وحدة الاتصالات هي حاسوب السيارة المتصل دائمًا. ثغرة واحدة في تطبيق واحد يجب ألا تتحول إلى سيطرة على الوحدة بالكامل. والحل هو الدفاع المتعدد: كل طبقة تفترض أن ما قبلها قد اختُرق بالفعل.' },
+      flow: ['Signed bootloader', 'Verified kernel', 'Kernel hardening', 'Non-root user (DAC)', 'ACLs', 'seccomp allowlist', 'cgroups CPU + memory', 'SELinux domain', 'C++ telematics app'],
+      tags: ['Yocto', 'BitBake', 'QEMU', 'Secure Boot', 'SELinux', 'seccomp', 'cgroups', 'ACLs', 'C++', 'ISO/SAE 21434'],
+      points: {
+        en: ['Built from source with a custom Yocto layer; runs in QEMU, no hardware needed', 'Verified boot in QEMU with a signed bootloader and kernel, mirroring the production chain from the Qualcomm PBL to the kernel', 'An attack demo exploits the app and shows each layer stopping the next step', 'CI builds the image, runs the security checks and fails on any regression'],
+        ar: ['مبنية من المصدر بطبقة Yocto مخصصة، وتعمل على QEMU بدون أي عتاد', 'إقلاع موثّق على QEMU بمحمّل إقلاع ونواة موقّعين، يحاكي سلسلة الإنتاج من PBL كوالكوم حتى النواة', 'عرض لهجوم يستغل التطبيق ويوضح كيف توقف كل طبقة الخطوة التالية', 'خط CI يبني الصورة ويشغّل الفحوصات الأمنية ويتوقف عند أي تراجع']
+      },
+      repo: ''
+    },
+    {
+      id: 'zero-trust-gateway', live: true,
+      status: { en: 'In build', ar: 'قيد البناء' },
       title: { en: 'Zero Trust gateway for AI apps', ar: 'بوابة انعدام الثقة لتطبيقات الذكاء الاصطناعي' },
       text: { en: 'An identity-aware gateway in front of an AI assistant. Every request is authenticated, checked against policy, screened for prompt injection and personal data, and logged. Users only get answers from documents they are allowed to see.', ar: 'بوابة تعتمد على الهوية أمام مساعد ذكي. كل طلب يتم التحقق من هويته، وفحصه مقابل السياسات، وتنقيته من حقن الأوامر والبيانات الشخصية، وتسجيله. ولا يحصل المستخدم إلا على إجابات من المستندات المسموح له بها.' } ,
       problem: { en: 'Company AI assistants are usually one shared API key in front of every document. Anyone who can type can try to make the model leak HR files, ignore its rules, or call tools it should not. Network perimeters do not help: the attack is the text itself.', ar: 'غالبًا ما تعمل المساعدات الذكية في الشركات بمفتاح API واحد مشترك أمام كل المستندات. أي شخص يستطيع الكتابة يمكنه محاولة دفع النموذج لتسريب ملفات الموارد البشرية أو تجاهل قواعده أو استدعاء أدوات لا يجب استدعاؤها. وحماية الشبكة لا تفيد هنا: الهجوم هو النص نفسه.' },
@@ -204,8 +219,8 @@ window.SITE = {
       role: { en: 'Cyber Security Embedded Linux Engineer', ar: 'مهندس أمن سيبراني للينكس المدمج' },
       org: 'Valeo Egypt', oems: ['Mercedes-Benz', 'Toyota', 'Volkswagen'],
       points: {
-        en: ['End-to-end cybersecurity engineering for telematics units under ISO/SAE 21434 and OEM security standards', 'Authored TARA, HLD/LLD security documentation and the Cybersecurity Case', 'Hardened embedded Linux: Secure Boot, kernel hardening, SELinux, DAC, seccomp and systemd sandboxing', 'Developed secure C++ security modules from the threat model and ECU architecture', 'Reverse-engineered Linux malware with Ghidra and proposed countermeasures', 'Built automated security gates into Yocto and GitLab CI pipelines', 'Applied ASPICE Level 2 for audit-ready traceability'],
-        ar: ['هندسة أمن سيبراني متكاملة لوحدات الاتصالات وفق ISO/SAE 21434 ومعايير أمن الشركات المصنعة', 'إعداد تحليل التهديدات TARA ووثائق التصميم الأمني وملف الأمن السيبراني', 'تحصين لينكس المدمج: الإقلاع الآمن، وتحصين النواة، وSELinux، وDAC، وseccomp، وعزل خدمات systemd', 'تطوير وحدات أمنية بلغة C++ انطلاقًا من نموذج التهديدات وبنية وحدة التحكم', 'هندسة عكسية لبرمجيات خبيثة تستهدف لينكس باستخدام Ghidra واقتراح إجراءات مضادة', 'بناء بوابات أمن آلية في خطوط Yocto وGitLab CI', 'تطبيق ASPICE المستوى 2 لتتبع جاهز للتدقيق']
+        en: ['End-to-end cybersecurity engineering for telematics units under ISO/SAE 21434 and OEM security standards', 'Authored TARA, HLD/LLD security documentation and the Cybersecurity Case', 'Hardened embedded Linux: Secure Boot from the Qualcomm PBL to the kernel, kernel hardening, non-root users, ACLs, seccomp, cgroups and SELinux per application', 'Developed secure C++ security modules from the threat model and ECU architecture', 'Reverse-engineered Linux malware with Ghidra and proposed countermeasures', 'Built automated security gates into Yocto and GitLab CI pipelines', 'Applied ASPICE Level 2 for audit-ready traceability'],
+        ar: ['هندسة أمن سيبراني متكاملة لوحدات الاتصالات وفق ISO/SAE 21434 ومعايير أمن الشركات المصنعة', 'إعداد تحليل التهديدات TARA ووثائق التصميم الأمني وملف الأمن السيبراني', 'تحصين لينكس المدمج: إقلاع آمن من PBL كوالكوم حتى النواة، وتحصين النواة، ومستخدمون بدون صلاحيات الجذر، وACL، وseccomp، وcgroups، وSELinux لكل تطبيق', 'تطوير وحدات أمنية بلغة C++ انطلاقًا من نموذج التهديدات وبنية وحدة التحكم', 'هندسة عكسية لبرمجيات خبيثة تستهدف لينكس باستخدام Ghidra واقتراح إجراءات مضادة', 'بناء بوابات أمن آلية في خطوط Yocto وGitLab CI', 'تطبيق ASPICE المستوى 2 لتتبع جاهز للتدقيق']
       }
     },
     {
@@ -233,7 +248,7 @@ window.SITE = {
 
   skills: [
     { g: { en: 'Automotive security', ar: 'أمن السيارات' }, l: ['ISO/SAE 21434', 'TARA', 'Cybersecurity Case', 'ASPICE L2', 'UDS', 'DoIP', 'CAN', 'CANoe', 'CAPL'] },
-    { g: { en: 'Linux hardening', ar: 'تحصين لينكس' }, l: ['Secure Boot', 'Kernel hardening', 'SELinux', 'DAC', 'seccomp', 'systemd', 'Yocto', 'BitBake'] },
+    { g: { en: 'Linux hardening', ar: 'تحصين لينكس' }, l: ['Secure Boot', 'Kernel hardening', 'SELinux', 'DAC', 'ACLs', 'seccomp', 'cgroups', 'systemd', 'Yocto', 'BitBake'] },
     { g: { en: 'Offensive & AppSec', ar: 'الاختبار الهجومي وأمن التطبيقات' }, l: ['Secure SDLC', 'Penetration testing', 'Ghidra', 'Burp Suite', 'Metasploit', 'Nmap', 'Wireshark'] },
     { g: { en: 'Cloud & DevSecOps', ar: 'السحابة وDevSecOps' }, l: ['AWS', 'Terraform', 'Docker', 'Kubernetes', 'GitLab CI', 'Trivy', 'Snyk', 'SBOM'] },
     { g: { en: 'AI & code', ar: 'الذكاء الاصطناعي والبرمجة' }, l: ['Python', 'C++', 'Bash', 'RAG', 'LLM guardrails', 'Machine learning'] }

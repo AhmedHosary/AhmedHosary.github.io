@@ -62,7 +62,7 @@ p{max-width:64ch}
 .stats{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);padding-top:22px}
 .stats b{display:block;font-family:var(--head);font-size:clamp(28px,3.4vw,42px);color:var(--paper);line-height:1}
 .stats span{font-size:14px;color:var(--muted)}
-.hero-art{position:relative;display:flex;flex-direction:column;height:min(80vh,680px)}
+.hero-art{position:relative;display:flex;flex-direction:column;height:min(76vh,620px)}
 #mesh{width:100%;flex:1;min-height:0;display:block}
 .art-title{font-size:14.5px;color:#cfe0dd;margin:0 0 6px;max-width:none}
 .art-title b{color:var(--paper)}
@@ -103,7 +103,6 @@ p{max-width:64ch}
 
 /* project cards */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-@media(min-width:981px){.card:last-child{grid-column:span 2}}
 @media(max-width:980px){.cards{grid-template-columns:1fr}}
 .card{position:relative;padding:28px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
   border:1px solid var(--line);transform-style:preserve-3d;transition:transform .25s ease,border-color .25s;overflow:hidden}
