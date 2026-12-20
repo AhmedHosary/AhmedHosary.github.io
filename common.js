@@ -73,5 +73,18 @@ const onScroll = () => {
 };
 addEventListener('scroll', onScroll, { passive: true });
 
+/* cursor light + magnetic buttons (re-bound after each render) */
+const glow = $('#glow');
+if (glow && fine && !calm) addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive: true });
+APP.bindFx = () => {
+  if (!fine || calm) return;
+  document.querySelectorAll('.magnet:not([data-fx])').forEach(b => {
+    b.dataset.fx = 1;
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+};
+APP.renders.push(() => APP.bindFx());
+
 APP.start = () => { render(); onScroll(); };
 }

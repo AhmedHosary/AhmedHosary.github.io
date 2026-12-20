@@ -42,7 +42,7 @@ const renderHome = () => {
     ? S.posts.map(p => `<a class="post reveal" href="${esc(p.url)}" target="_blank" rel="noopener"><span>${esc(p.date)}</span><b>${esc(t(p.title))}</b></a>`).join('')
     : S.topics.map(x => `<div class="post reveal"><b>${esc(t(x))}</b></div>`).join('');
 
-  $('#swap').textContent = t(S.ui.swap)[0];
+  restartSwap();
   restartStack();
   restartPipes();
 };
@@ -55,6 +55,26 @@ APP.onScroll = () => {
   const r = tl.getBoundingClientRect();
   fill.style.height = Math.max(0, Math.min(r.height - 12, innerHeight * .6 - r.top)) + 'px';
 };
+
+/* ---------- rotating headline words (typed and erased) ---------- */
+let swapTimer = 0;
+function restartSwap() {
+  clearTimeout(swapTimer);
+  const words = t(S.ui.swap), el = $('#swap');
+  el.textContent = words[0];
+  if (calm) return;
+  let w = 0, i = words[0].length, del = true;
+  const step = () => {
+    const word = words[w];
+    i += del ? -1 : 1;
+    el.textContent = word.slice(0, i) || '\u200b';
+    let wait = del ? 30 : 65;
+    if (!del && i === word.length) { del = true; wait = 2200; }
+    else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 300; }
+    swapTimer = setTimeout(step, wait);
+  };
+  swapTimer = setTimeout(step, 2600);
+}
 
 /* ---------- flagship pipelines: one request walks through the controls ---------- */
 let pipeTimers = [];

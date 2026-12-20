@@ -21,7 +21,7 @@ const renderProject = () => {
   $('#pPoints').innerHTML = t(p.points).map(x => `<li>${esc(x)}</li>`).join('');
   $('#pTags').innerHTML = p.tags.map(x => `<li>${esc(x)}</li>`).join('');
   $('#pCode').innerHTML = p.repo
-    ? `<a class="btn ghost" href="${esc(p.repo)}" target="_blank" rel="noopener">${esc(t(S.ui.codeLink))}</a>`
+    ? `<a class="btn ghost magnet" href="${esc(p.repo)}" target="_blank" rel="noopener">${esc(t(S.ui.codeLink))}</a>`
     : esc(t(S.ui.codeSoon));
   $('#pNext').href = 'project.html#' + encodeURIComponent(next.id);
   $('#pNext').title = t(next.title);
