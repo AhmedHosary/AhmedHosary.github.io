@@ -23,6 +23,16 @@ const renderProject = () => {
   $('#pCode').innerHTML = p.repo
     ? `<a class="btn ghost magnet" href="${esc(p.repo)}" target="_blank" rel="noopener">${esc(t(S.ui.codeLink))}</a>`
     : esc(t(S.ui.codeSoon));
+  const demo = $('#pDemo');
+  if (p.demo) {
+    demo.className = 'demo has-video';
+    demo.innerHTML = `<video src="${esc(p.demo.video)}" poster="${esc(p.demo.poster)}" controls playsinline preload="none"></video>`;
+    $('#pDemoCap').textContent = t(p.demo.caption);
+  } else {
+    demo.className = 'demo';
+    demo.innerHTML = `<span class="play" aria-hidden="true"></span><p>${esc(t(S.ui.demoSoon))}</p>`;
+    $('#pDemoCap').textContent = '';
+  }
   $('#pNext').href = 'project.html#' + encodeURIComponent(next.id);
   $('#pNext').title = t(next.title);
 

@@ -151,7 +151,9 @@ window.SITE = {
         en: ['Built from source with a custom Yocto layer; runs in QEMU, no hardware needed', 'Verified boot in QEMU with a signed bootloader and kernel, mirroring the production chain from the Qualcomm PBL to the kernel', 'An attack demo exploits the app and shows each layer stopping the next step', 'CI builds the image, runs the security checks and fails on any regression'],
         ar: ['مبنية من المصدر بطبقة Yocto مخصصة، وتعمل على QEMU بدون أي عتاد', 'إقلاع موثّق على QEMU بمحمّل إقلاع ونواة موقّعين، يحاكي سلسلة الإنتاج من PBL كوالكوم حتى النواة', 'عرض لهجوم يستغل التطبيق ويوضح كيف توقف كل طبقة الخطوة التالية', 'خط CI يبني الصورة ويشغّل الفحوصات الأمنية ويتوقف عند أي تراجع']
       },
-      repo: 'https://github.com/AhmedHosary/hardened-telematics-linux'
+      repo: 'https://github.com/AhmedHosary/hardened-telematics-linux',
+      demo: { video: 'media/hardened-telematics-demo.mp4', poster: 'media/hardened-telematics-demo.jpg',
+        caption: { en: 'Recorded in QEMU: U-Boot refuses a tampered kernel, the signed one boots, then a look at every layer and the attack demo, 12 steps blocked and the memory hog killed by its cgroup.', ar: 'تسجيل من QEMU: محمّل الإقلاع يرفض نواة معدّلة، والنواة الموقّعة تُقلع، ثم مرور على كل طبقة وعرض الهجوم: 12 خطوة محجوبة، والاستهلاك الزائد للذاكرة يوقفه cgroup.' } }
     },
     {
       id: 'cloud-landing-zone', live: true,
