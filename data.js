@@ -137,7 +137,7 @@ window.SITE = {
         en: ['Six checks on every request: identity, policy, input screening, permission-aware retrieval, output screening, audit log', 'Runs locally with Docker Compose and a small open model, deploys to AWS with Terraform', 'Each control mapped to NIST SP 800-207 and the OWASP Top 10 for LLM apps'],
         ar: ['ستة فحوصات على كل طلب: الهوية، والسياسة، وتنقية المدخلات، والبحث حسب الصلاحيات، وتنقية المخرجات، وسجل التدقيق', 'يعمل محليًا عبر Docker Compose ونموذج مفتوح صغير، ويُنشر على AWS باستخدام Terraform', 'كل ضابط أمني مربوط بمعيار NIST SP 800-207 وقائمة OWASP لأخطر 10 مخاطر للنماذج اللغوية']
       },
-      repo: ''
+      repo: 'https://github.com/AhmedHosary/zero-trust-ai-gateway'
     },
     {
       id: 'hardened-automotive-linux', flag: true, live: true,
@@ -151,65 +151,65 @@ window.SITE = {
         en: ['Built from source with a custom Yocto layer; runs in QEMU, no hardware needed', 'Verified boot in QEMU with a signed bootloader and kernel, mirroring the production chain from the Qualcomm PBL to the kernel', 'An attack demo exploits the app and shows each layer stopping the next step', 'CI builds the image, runs the security checks and fails on any regression'],
         ar: ['مبنية من المصدر بطبقة Yocto مخصصة، وتعمل على QEMU بدون أي عتاد', 'إقلاع موثّق على QEMU بمحمّل إقلاع ونواة موقّعين، يحاكي سلسلة الإنتاج من PBL كوالكوم حتى النواة', 'عرض لهجوم يستغل التطبيق ويوضح كيف توقف كل طبقة الخطوة التالية', 'خط CI يبني الصورة ويشغّل الفحوصات الأمنية ويتوقف عند أي تراجع']
       },
-      repo: ''
+      repo: 'https://github.com/AhmedHosary/hardened-telematics-linux'
     },
     {
       id: 'cloud-landing-zone', live: true,
-      status: { en: 'In build', ar: 'قيد البناء' },
+      status: { en: 'Built · v0.1', ar: 'مكتمل · v0.1' },
       title: { en: 'Secure cloud landing zone', ar: 'بيئة سحابية آمنة جاهزة' },
       text: { en: 'A Terraform baseline for AWS with least-privilege IAM, encryption, central logging and guardrails, plus a CI pipeline that scans infrastructure code, builds an SBOM and blocks known CVEs and leaked secrets.', ar: 'أساس Terraform لـ AWS بصلاحيات IAM في حدها الأدنى، وتشفير، وسجلات مركزية، وحواجز حماية، مع خط CI يفحص كود البنية التحتية، وينشئ SBOM، ويمنع الثغرات المعروفة والأسرار المسربة.' },
       problem: { en: 'Most cloud breaches start with a misconfiguration made on day one: a public bucket, an admin role nobody needs, logging switched off. Fixing it later is slow and political. A secure baseline from the first commit avoids it.', ar: 'تبدأ معظم الاختراقات السحابية بخطأ إعداد من اليوم الأول: حاوية تخزين عامة، أو صلاحية مسؤول لا يحتاجها أحد، أو سجلات متوقفة. إصلاح ذلك لاحقًا بطيء ومعقد. والأساس الآمن من أول التزام يمنع ذلك.' },
       flow: ['Developer push', 'IaC scan', 'Secret scan', 'SBOM + CVE check', 'Policy gate', 'Terraform apply', 'Guardrails + logging'],
-      tags: ['AWS', 'Terraform', 'DevSecOps', 'SBOM', 'NCA ECC', 'ISO 27001', 'ISO 42001'],
+      tags: ['AWS', 'Terraform', 'DevSecOps', 'SBOM', 'NCA ECC', 'ISO 27001'],
       points: {
-        en: ['Pipeline fails on high-risk findings before anything is deployed', 'Controls mapped to Saudi NCA ECC and CCC, ISO 27001 and ISO 42001', 'Budget alarm and one-command teardown keep the cost near zero'],
-        ar: ['يتوقف الخط عند أي نتيجة عالية الخطورة قبل نشر أي شيء', 'الضوابط مربوطة بضوابط NCA السعودية ECC وCCC ومعياري ISO 27001 وISO 42001', 'تنبيه الميزانية والحذف بأمر واحد يبقيان التكلفة قريبة من الصفر']
+        en: ['Pipeline fails on high-risk findings before anything is deployed', 'Every control mapped to ISO 27001:2022 and Saudi NCA ECC, and CI checks the mapping still matches the code', 'Budget alarm and one-command teardown keep the cost near zero'],
+        ar: ['يتوقف الخط عند أي نتيجة عالية الخطورة قبل نشر أي شيء', 'كل ضابط مربوط بمعيار ISO 27001:2022 وضوابط NCA السعودية ECC، ويتحقق CI من أن الربط مطابق للكود', 'تنبيه الميزانية والحذف بأمر واحد يبقيان التكلفة قريبة من الصفر']
       },
-      repo: ''
+      repo: 'https://github.com/AhmedHosary/secure-aws-landing-zone'
     },
     {
-      id: 'ai-red-team', live: false,
-      status: { en: 'Next', ar: 'التالي' },
+      id: 'ai-red-team', live: true,
+      status: { en: 'Built · v0.1', ar: 'مكتمل · v0.1' },
       title: { en: 'AI red-team harness', ar: 'منصة اختبار اختراق للذكاء الاصطناعي' },
       text: { en: 'Automated attacks on the AI gateway: prompt injection, jailbreaks, data leakage and agent tool misuse. Runs in CI and fails the build when a defense regresses.', ar: 'هجمات آلية على بوابة الذكاء الاصطناعي: حقن الأوامر، وكسر القيود، وتسريب البيانات، وإساءة استخدام أدوات الوكلاء. تعمل في CI وتوقف الإصدار إذا تراجع أي دفاع.' },
       problem: { en: 'Guardrails that are never attacked quietly stop working when the model, the prompt or the data changes. Security testing for AI has to run on every change, like unit tests.', ar: 'حواجز الحماية التي لا تُختبر بالهجوم تتوقف عن العمل بصمت عندما يتغير النموذج أو التعليمات أو البيانات. اختبار أمن الذكاء الاصطناعي يجب أن يعمل مع كل تغيير، مثل اختبارات الوحدات.' },
       flow: ['Attack library', 'Attack runner', 'Gateway under test', 'Response judge', 'Scored report', 'CI pass or fail'],
-      tags: ['LLM security', 'Prompt injection', 'OWASP Agentic Top 10', 'MITRE ATLAS', 'CI'],
-      points: { en: ['Scored report per release', 'Attack library grows with every new technique'], ar: ['تقرير بالدرجات لكل إصدار', 'مكتبة الهجمات تكبر مع كل تقنية جديدة'] },
-      repo: ''
+      tags: ['LLM security', 'Prompt injection', 'OWASP Agentic Top 10', 'MITRE ATLAS', 'OWASP LLM Top 10', 'CI'],
+      points: { en: ['29 attacks mapped to the OWASP Top 10 for LLM apps (2025) and MITRE ATLAS', 'Found 10 real guardrail bypasses in gateway v0.1; v0.2 now blocks all 29', 'Scored report per release, and CI fails on any new breach'], ar: ['29 هجومًا مربوطة بقائمة OWASP للنماذج اللغوية (2025) وMITRE ATLAS', 'اكتشف 10 ثغرات حقيقية في حواجز البوابة v0.1، والإصدار v0.2 يمنع الـ29 كلها', 'تقرير بالدرجات لكل إصدار، ويتوقف CI عند أي اختراق جديد'] },
+      repo: 'https://github.com/AhmedHosary/ai-red-team-harness'
     },
     {
-      id: 'ml-threat-detection', live: false,
-      status: { en: 'Next · M.Sc. research', ar: 'التالي · بحث الماجستير' },
+      id: 'ml-threat-detection', live: true,
+      status: { en: 'Built · M.Sc. research', ar: 'مكتمل · بحث الماجستير' },
       title: { en: 'ML threat detection on cloud logs', ar: 'كشف التهديدات بالتعلم الآلي في سجلات السحابة' },
       text: { en: 'Anomaly detection on AWS CloudTrail and gateway logs, with an LLM triage agent that explains each alert and maps it to MITRE ATT&CK.', ar: 'كشف السلوك الشاذ في سجلات AWS CloudTrail وسجلات البوابة، مع وكيل ذكي يشرح كل تنبيه ويربطه بإطار MITRE ATT&CK.' },
       problem: { en: 'Security teams drown in alerts and miss the few that matter. Rules catch known attacks; models can catch the unusual; an LLM can explain both in plain language so an analyst decides faster.', ar: 'تغرق فرق الأمن في التنبيهات وتفوتها القليلة المهمة. القواعد تكتشف الهجمات المعروفة، والنماذج تكتشف غير المألوف، والنموذج اللغوي يشرح الاثنين بلغة بسيطة ليقرر المحلل أسرع.' },
       flow: ['CloudTrail + gateway logs', 'Feature extraction', 'Anomaly model', 'LLM triage agent', 'MITRE ATT&CK mapping', 'Analyst alert'],
       tags: ['Machine learning', 'Detection engineering', 'CloudTrail', 'MITRE ATT&CK', 'LLM agents'],
       points: { en: ['Compares classic models with LLM-assisted triage', 'Feeds on alerts from the Zero Trust gateway'], ar: ['يقارن النماذج التقليدية بالفرز المدعوم بالنماذج اللغوية', 'يستقبل تنبيهات بوابة انعدام الثقة'] },
-      repo: ''
+      repo: 'https://github.com/AhmedHosary/cloud-log-threat-detection'
     },
     {
-      id: 'agent-identity-broker', live: false,
-      status: { en: 'Next', ar: 'التالي' },
+      id: 'agent-identity-broker', live: true,
+      status: { en: 'Built · v0.1', ar: 'مكتمل · v0.1' },
       title: { en: 'Identity broker for AI agents', ar: 'وسيط هوية لوكلاء الذكاء الاصطناعي' },
       text: { en: 'Gives every AI agent its own short-lived, least-privilege credentials instead of a shared API key. Every action an agent takes is tied to an identity, scoped to one task and logged.', ar: 'يمنح كل وكيل ذكاء اصطناعي بيانات اعتماد خاصة به، قصيرة العمر وبأقل صلاحية، بدلًا من مفتاح API مشترك. كل إجراء يقوم به الوكيل مرتبط بهوية، ومحدد بمهمة واحدة، ومسجل.' },
       problem: { en: 'AI agents run 24/7 with long-lived admin keys and can be tricked by a single line of text. They are a new kind of user, and they need the same identity controls as people.', ar: 'تعمل وكلاء الذكاء الاصطناعي على مدار الساعة بمفاتيح مسؤول طويلة العمر، ويمكن خداعها بسطر نص واحد. إنها نوع جديد من المستخدمين، وتحتاج نفس ضوابط الهوية التي نطبقها على البشر.' },
       flow: ['Agent task', 'Agent identity check', 'Token exchange', 'Scoped short-lived credential', 'Human approval for high risk', 'Action + audit log'],
       tags: ['Agent identity', 'OAuth 2.0 token exchange', 'AWS STS', 'Zero Trust', 'Python'],
       points: { en: ['Credentials expire in minutes and cover one task only', 'A human approves any high-risk action before the agent can run it'], ar: ['بيانات الاعتماد تنتهي خلال دقائق وتغطي مهمة واحدة فقط', 'يوافق إنسان على أي إجراء عالي الخطورة قبل أن ينفذه الوكيل'] },
-      repo: ''
+      repo: 'https://github.com/AhmedHosary/ai-agent-identity-broker'
     },
     {
-      id: 'signed-model-supply-chain', live: false,
-      status: { en: 'Next', ar: 'التالي' },
+      id: 'signed-model-supply-chain', live: true,
+      status: { en: 'Built · v0.1', ar: 'مكتمل · v0.1' },
       title: { en: 'Signed AI model supply chain', ar: 'سلسلة توريد موقّعة لنماذج الذكاء الاصطناعي' },
       text: { en: 'Secure boot thinking applied to AI: models and datasets are signed, listed in an AI bill of materials, and refused at load time if a signature or hash does not match.', ar: 'فكر الإقلاع الآمن مطبق على الذكاء الاصطناعي: النماذج والبيانات موقّعة، ومدرجة في قائمة مكونات، ويُرفض تحميلها إذا لم يتطابق التوقيع أو البصمة.' },
       problem: { en: 'A model file is code. Teams download models and datasets from the internet and load them straight into production with no signature and no record of where they came from.', ar: 'ملف النموذج هو كود. تقوم الفرق بتنزيل النماذج والبيانات من الإنترنت وتحميلها مباشرة في الإنتاج بلا توقيع وبلا سجل لمصدرها.' },
       flow: ['Model + dataset', 'Build and sign', 'AI-BOM record', 'Registry', 'Verify at load', 'Serve or refuse'],
       tags: ['Model signing', 'Sigstore', 'AI-BOM', 'SLSA', 'Supply chain security'],
       points: { en: ['Blocks tampered or swapped models before they serve a single request', 'Builds on hands-on experience with Secure Boot and signed firmware'], ar: ['يمنع النماذج المعدلة أو المستبدلة قبل أن تخدم طلبًا واحدًا', 'مبني على خبرة عملية في الإقلاع الآمن والبرامج الثابتة الموقعة'] },
-      repo: ''
+      repo: 'https://github.com/AhmedHosary/signed-model-supply-chain'
     }
   ],
 
