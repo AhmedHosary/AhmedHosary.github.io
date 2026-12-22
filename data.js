@@ -265,6 +265,7 @@ window.SITE = {
 
   /* Add a post: { title: {en:'...', ar:'...'}, date: '2027-01-05', url: 'https://www.linkedin.com/posts/...' } — newest first */
   posts: [
+    { title: { en: '6 checks before your AI app hits prod (DevSecOps on Kubernetes)', ar: '6 فحوصات قبل أن يصل تطبيق الذكاء الاصطناعي إلى الإنتاج (DevSecOps على Kubernetes)' }, date: '2026-12-22', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_6-checks-before-your-ai-app-hits-prod-ugcPost-7541158596776976385-AKN0/' },
     { title: { en: 'One email can give your AI agent new orders (OWASP ASI01)', ar: 'رسالة بريد واحدة قد تعطي وكيل الذكاء الاصطناعي أوامر جديدة (OWASP ASI01)' }, date: '2026-12-20', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_aisecurity-owasp-agenticai-ugcPost-7540493718257033216-RGj7/' },
     { title: { en: 'Zero Trust for AI agents in the cloud', ar: 'انعدام الثقة لوكلاء الذكاء الاصطناعي في السحابة' }, date: '2026-12-19', url: 'https://www.linkedin.com/feed/update/urn:li:activity:7540079172170371072/' }
   ],
