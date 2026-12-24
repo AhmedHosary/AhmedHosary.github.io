@@ -265,6 +265,7 @@ window.SITE = {
 
   /* Add a post: { title: {en:'...', ar:'...'}, date: '2027-01-05', url: 'https://www.linkedin.com/posts/...' } — newest first */
   posts: [
+    { title: { en: 'No zero-day, no MFA prompt, just an app secret (Ivanti cloud breach)', ar: 'بلا ثغرة يوم صفر وبلا MFA، مجرد سر تطبيق (اختراق سحابة Ivanti)' }, date: '2026-12-24', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_cloudsecurity-aisecurity-identitysecurity-share-7541836219715031040-O8Pq/' },
     { title: { en: 'One line in a SKILL.md was enough to steal passwords (fake AI agent skills)', ar: 'سطر واحد في ملف SKILL.md كان كافيًا لسرقة كلمات المرور (مهارات وكلاء ذكاء اصطناعي مزيفة)' }, date: '2026-12-23', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_aisecurity-supplychainsecurity-agenticai-share-7541444369975828480-7FJo/' },
     { title: { en: '6 checks before your AI app hits prod (DevSecOps on Kubernetes)', ar: '6 فحوصات قبل أن يصل تطبيق الذكاء الاصطناعي إلى الإنتاج (DevSecOps على Kubernetes)' }, date: '2026-12-22', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_6-checks-before-your-ai-app-hits-prod-ugcPost-7541158596776976385-AKN0/' },
     { title: { en: 'One email can give your AI agent new orders (OWASP ASI01)', ar: 'رسالة بريد واحدة قد تعطي وكيل الذكاء الاصطناعي أوامر جديدة (OWASP ASI01)' }, date: '2026-12-20', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_aisecurity-owasp-agenticai-ugcPost-7540493718257033216-RGj7/' },
