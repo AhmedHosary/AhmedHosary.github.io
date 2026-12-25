@@ -5,7 +5,7 @@ window.SITE = {
   email: 'ahmedhosary7788@gmail.com',
 
   ui: {
-    name: { en: 'Ahmed Khaled Abd Elhakim', ar: 'أحمد خالد عبد الحكيم' },
+    name: { en: 'Ahmed Khaled Abd Elhakeem', ar: 'أحمد خالد عبد الحكيم' },
     role: { en: 'Cybersecurity & Embedded Linux Engineer', ar: 'مهندس أمن سيبراني ولينكس مدمج' },
     navAuto: { en: 'Automotive', ar: 'السيارات' },
     navHard: { en: 'Hardening', ar: 'التحصين' },
