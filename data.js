@@ -265,6 +265,7 @@ window.SITE = {
 
   /* Add a post: { title: {en:'...', ar:'...'}, date: '2027-01-05', url: 'https://www.linkedin.com/posts/...' } — newest first */
   posts: [
+    { title: { en: 'AI agent attacks, part 2/5: MCP tool poisoning, the part of the tool you never see', ar: 'هجمات وكلاء الذكاء الاصطناعي، الجزء 2/5: تسميم أدوات MCP، الجزء الذي لا تراه من الأداة' }, date: '2026-12-26', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_aisecurity-mcp-aelaetaeuabraepaesaetaehaesaewaetaepaes-share-7542555655413596161-qh1Q/' },
     { title: { en: 'AI agent attacks, part 1/5: prompt injection is SQL injection all over again', ar: 'هجمات وكلاء الذكاء الاصطناعي، الجزء 1/5: حقن الأوامر هو حقن SQL من جديد' }, date: '2026-12-25', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_aisecurity-promptinjection-agenticai-share-7542214672356397056-jCjK/' },
     { title: { en: 'No zero-day, no MFA prompt, just an app secret (Ivanti cloud breach)', ar: 'بلا ثغرة يوم صفر وبلا MFA، مجرد سر تطبيق (اختراق سحابة Ivanti)' }, date: '2026-12-24', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_cloudsecurity-aisecurity-identitysecurity-share-7541836219715031040-O8Pq/' },
     { title: { en: 'One line in a SKILL.md was enough to steal passwords (fake AI agent skills)', ar: 'سطر واحد في ملف SKILL.md كان كافيًا لسرقة كلمات المرور (مهارات وكلاء ذكاء اصطناعي مزيفة)' }, date: '2026-12-23', url: 'https://www.linkedin.com/posts/ahmed-khaled-abd-elhakeem_aisecurity-supplychainsecurity-agenticai-share-7541444369975828480-7FJo/' },
